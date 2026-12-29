@@ -1,0 +1,8 @@
+/* Poppins and Inter, served from this site so that no font request goes to a third party.
+   Latin letters only. Licences: Poppins-OFL.txt and Inter-OFL.txt in this folder. */
+@font-face { font-family: Poppins; font-style: normal; font-weight: 400; font-display: swap; src: url("poppins-400.woff") format("woff"); }
+@font-face { font-family: Poppins; font-style: normal; font-weight: 600; font-display: swap; src: url("poppins-600.woff") format("woff"); }
+@font-face { font-family: Poppins; font-style: normal; font-weight: 700; font-display: swap; src: url("poppins-700.woff") format("woff"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("inter-400.woff") format("woff"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("inter-500.woff") format("woff"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("inter-600.woff") format("woff"); }
