@@ -1,0 +1,121 @@
+/* Shared by the app pages (/bite-diary/ and /2048-grids/).
+   Site colours are the same as on the home page; each app page sets its own --app-* colours. */
+:root {
+  color-scheme: light;
+  --bg: #F5F8FB; --text: #0B2540; --muted: #3B5266; --subtle: #5A7085;
+  --card: #FFFFFF; --border: #DCE5EE; --link: #0F4C79;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #07131F; --text: #EAF2F8; --muted: #A9BCCD; --subtle: #8DA3B7;
+    --card: #0E2133; --border: #1E3347; --link: #6FDCCB;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #07131F; --text: #EAF2F8; --muted: #A9BCCD; --subtle: #8DA3B7;
+  --card: #0E2133; --border: #1E3347; --link: #6FDCCB;
+}
+.only-dark { display: none; }
+:root[data-theme="dark"] .only-dark { display: block; }
+:root[data-theme="dark"] .only-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-dark { display: block; }
+  :root:not([data-theme="light"]) .only-light { display: none; }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px; line-height: 1.6;
+}
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+h1, h2, h3, .brand { font-family: Poppins, system-ui, sans-serif; font-weight: 600; }
+a { color: var(--link); }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid #2E96DC; outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Header ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-size: 22px; font-weight: 400; }
+.brand b { font-weight: 700; }
+.brand img { width: 40px; }
+.nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+.nav a { color: var(--text); text-decoration: none; }
+.nav a:hover { color: var(--link); }
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.theme-btn:hover { border-color: var(--subtle); }
+.theme-btn svg { width: 20px; height: 20px; }
+@media (max-width: 600px) { .nav .text-link { display: none; } .brand { font-size: 20px; } }
+
+/* ---------- Hero panel, in the app's own colours ---------- */
+.hero {
+  background: var(--app-bg); color: var(--app-text); border-radius: 28px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px;
+  padding: 40px 28px 0;
+}
+.hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.hero-text .icon { width: 88px; border-radius: 22px; border: 1px solid var(--app-line); }
+.hero h1 { font-size: clamp(34px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.hero .lead { font-size: clamp(17px, 2vw, 19px); max-width: 34em; color: var(--app-muted); }
+.play {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 14px;
+  background: var(--app-btn); color: var(--app-btn-text); font-weight: 600; text-decoration: none;
+}
+.play:hover { filter: brightness(1.06); }
+.play svg { width: 18px; height: 18px; flex-shrink: 0; }
+.hero .note { font-size: 15px; color: var(--app-muted); }
+/* The screens run off the panel's bottom edge: --ratio is a screen's height divided by its width. */
+.phones { --w: min(210px, 36vw); display: flex; justify-content: center; align-items: flex-start; gap: 18px; height: calc(var(--w) * var(--ratio) * .93); }
+.phones img { width: var(--w); border-radius: 22px 22px 0 0; border: 1px solid var(--app-line); border-bottom: 0; }
+.phones img:last-child { margin-top: 48px; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 460px; align-items: end; padding: 64px 48px 0 64px; }
+  .hero-text { padding-bottom: 64px; align-self: center; }
+}
+
+/* ---------- Sections ---------- */
+.section { padding-top: 88px; }
+.section > h2 { font-size: clamp(27px, 4vw, 36px); line-height: 1.2; text-wrap: balance; }
+.section > .intro { margin-top: 12px; max-width: 42em; color: var(--muted); font-size: 18px; }
+
+/* Screens with captions: a row to swipe on a phone, a grid on a desktop */
+.tour { margin-top: 32px; display: grid; gap: 40px 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tour figure { display: flex; flex-direction: column; gap: 18px; }
+.tour img { width: 100%; border-radius: 22px; border: 1px solid var(--border); }
+.tour h3 { font-size: 19px; line-height: 1.35; }
+.tour figcaption p { margin-top: 6px; color: var(--muted); font-size: 16px; }
+@media (min-width: 761px) { .tour.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; } }
+@media (max-width: 760px) {
+  .tour {
+    display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-left: -24px; margin-right: -24px; padding: 4px 24px 16px; scroll-padding: 0 24px;
+  }
+  .tour figure { flex: 0 0 min(260px, 74vw); scroll-snap-align: start; }
+}
+
+.points { margin-top: 32px; display: grid; gap: 28px 48px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.points h3 { font-size: 19px; line-height: 1.35; }
+.points p { margin-top: 6px; color: var(--muted); }
+
+.faq { margin-top: 28px; max-width: 760px; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { padding: 18px 0; font-weight: 600; cursor: pointer; }
+.faq details p { padding-bottom: 20px; color: var(--muted); }
+
+.closing { margin-top: 88px; margin-bottom: 72px; padding-top: 40px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 16px 32px; font-weight: 600; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--border); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-top: 32px; padding-bottom: 48px; font-size: 14px; color: var(--subtle); }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer a { color: var(--subtle); }
